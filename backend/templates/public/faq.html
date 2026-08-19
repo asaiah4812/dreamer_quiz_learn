@@ -1,0 +1,44 @@
+{% extends 'base.html' %}
+
+{% block title %}Frequently Asked Questions — LearnPulse AI{% endblock %}
+
+{% block content %}
+<section class="py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="text-center mb-16">
+        <h1 class="text-4xl font-extrabold text-white tracking-tight">Frequently Asked Questions</h1>
+        <p class="mt-4 text-slate-400">Everything you need to know about PDF processing, quizzes, and subscriptions.</p>
+    </div>
+
+    <div class="space-y-6" x-data="{ open: null }">
+        <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+            <button @click="open = (open === 1 ? null : 1)" class="w-full flex justify-between items-center text-left font-bold text-white text-lg">
+                <span>What file formats are supported?</span>
+                <span class="text-sky-400" x-text="open === 1 ? '-' : '+'"></span>
+            </button>
+            <div x-show="open === 1" x-cloak class="mt-4 text-sm text-slate-400 leading-relaxed border-t border-slate-800 pt-4">
+                LearnPulse AI V1 supports <strong>.PDF</strong> files. Whether digital native or scanned image PDF handouts, our PyMuPDF and Tesseract OCR engine handles extraction automatically.
+            </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+            <button @click="open = (open === 2 ? null : 2)" class="w-full flex justify-between items-center text-left font-bold text-white text-lg">
+                <span>Are my uploaded documents kept private?</span>
+                <span class="text-sky-400" x-text="open === 2 ? '-' : '+'"></span>
+            </button>
+            <div x-show="open === 2" x-cloak class="mt-4 text-sm text-slate-400 leading-relaxed border-t border-slate-800 pt-4">
+                Yes! Uploaded documents are private to your authenticated student account. Unauthorized users cannot view or access your documents or quizzes.
+            </div>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+            <button @click="open = (open === 3 ? null : 3)" class="w-full flex justify-between items-center text-left font-bold text-white text-lg">
+                <span>How does subscription billing work?</span>
+                <span class="text-sky-400" x-text="open === 3 ? '-' : '+'"></span>
+            </button>
+            <div x-show="open === 3" x-cloak class="mt-4 text-sm text-slate-400 leading-relaxed border-t border-slate-800 pt-4">
+                We support monthly plans via Paystack. Your plan sets your monthly quota for uploaded documents, generated summaries, and quiz creations. You can upgrade anytime.
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

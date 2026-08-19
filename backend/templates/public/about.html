@@ -1,0 +1,28 @@
+{% extends 'base.html' %}
+
+{% block title %}About Us — LearnPulse AI{% endblock %}
+
+{% block content %}
+<section class="py-20 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-slate-300">
+    <h1 class="text-4xl font-extrabold text-white mb-6">About LearnPulse AI</h1>
+    <p class="text-lg text-slate-400 mb-8 leading-relaxed">
+        LearnPulse AI is designed to help students master complex course materials faster and retain knowledge effectively through grounded AI summaries and interactive quizzes.
+    </p>
+
+    <div class="space-y-6 text-sm leading-relaxed">
+        <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+            <h3 class="text-lg font-bold text-white mb-2">Our Mission</h3>
+            <p class="text-slate-400">
+                To transform dense academic PDFs into structured, bite-sized study resources and self-testing quizzes that accelerate learning without compromising accuracy.
+            </p>
+        </div>
+
+        <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800">
+            <h3 class="text-lg font-bold text-white mb-2">Grounded AI Guarantee</h3>
+            <p class="text-slate-400">
+                Our AI extraction pipeline uses strict contextual chunking to ensure generated summaries and quiz questions are grounded directly in your uploaded educational material.
+            </p>
+        </div>
+    </div>
+</section>
+{% endblock %}

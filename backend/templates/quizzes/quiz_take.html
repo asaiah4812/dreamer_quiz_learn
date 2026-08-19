@@ -1,0 +1,168 @@
+{% extends 'base.html' %}
+
+{% block title %}Taking Quiz: {{ quiz.title }} — LearnPulse AI{% endblock %}
+
+{% block content %}
+<section class="py-10" x-data="quizEngine('{{ quiz.id }}', {{ quiz.questions.count }})">
+    <div class="max-w-3xl mx-auto px-4 sm:px-6 space-y-8">
+        <!-- Top Status Bar -->
+        <div class="p-6 rounded-3xl bg-slate-900 border border-slate-800 flex items-center justify-between">
+            <div>
+                <span class="text-xs font-semibold uppercase tracking-wider text-sky-400">Interactive Quiz</span>
+                <h1 class="text-xl font-bold text-white mt-1">{{ quiz.title }}</h1>
+            </div>
+            <div class="text-right">
+                <span class="text-xs text-slate-400 font-mono">Time Elapsed: <strong class="text-white" x-text="formattedTime">00:00</strong></span>
+            </div>
+        </div>
+
+        <!-- Progress Bar -->
+        <div class="w-full bg-slate-900 h-2.5 rounded-full overflow-hidden border border-slate-800">
+            <div class="bg-gradient-to-r from-sky-500 to-indigo-600 h-full transition-all duration-300" :style="'width: ' + progressPercentage + '%'"></div>
+        </div>
+
+        <!-- Questions Loop Container -->
+        {% for question in quiz.questions.all %}
+        <div x-show="currentIndex === {{ forloop.counter0 }}" x-cloak class="p-8 rounded-3xl bg-slate-900 border border-slate-800 shadow-xl space-y-6">
+            <div class="flex items-center justify-between text-xs text-slate-400 border-b border-slate-800 pb-4">
+                <span class="font-bold text-sky-400">Question {{ forloop.counter }} of {{ quiz.questions.count }}</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-slate-800 text-slate-300 font-semibold">{{ question.get_question_type_display }}</span>
+            </div>
+
+            <h3 class="text-lg font-bold text-white leading-relaxed">
+                {{ question.question_text }}
+            </h3>
+
+            <!-- Options Grid -->
+            <div class="space-y-3">
+                {% for option in question.options.all %}
+                <label 
+                    class="flex items-center space-x-3 p-4 rounded-xl border transition-all cursor-pointer"
+                    :class="answers['{{ question.id }}'] === '{{ option.id }}' ? 'bg-sky-500/10 border-sky-500 text-sky-200' : 'bg-slate-950 border-slate-800 text-slate-300 hover:border-slate-700'"
+                >
+                    <input 
+                        type="radio" 
+                        name="question_{{ question.id }}" 
+                        value="{{ option.id }}" 
+                        x-model="answers['{{ question.id }}']" 
+                        class="hidden"
+                    >
+                    <div class="w-5 h-5 rounded-full border border-slate-600 flex items-center justify-center text-xs font-bold"
+                        :class="answers['{{ question.id }}'] === '{{ option.id }}' ? 'border-sky-400 bg-sky-400 text-slate-950' : 'text-slate-500'">
+                        {% if forloop.counter == 1 %}A{% elif forloop.counter == 2 %}B{% elif forloop.counter == 3 %}C{% else %}D{% endif %}
+                    </div>
+                    <span class="text-sm font-medium">{{ option.option_text }}</span>
+                </label>
+                {% endfor %}
+            </div>
+        </div>
+        {% endfor %}
+
+        <!-- Navigation Buttons -->
+        <div class="flex items-center justify-between pt-4">
+            <button 
+                @click="prevQuestion" 
+                x-show="currentIndex > 0" 
+                class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs transition-colors"
+            >
+                &larr; Previous
+            </button>
+            <div x-show="currentIndex === 0"></div>
+
+            <button 
+                @click="nextQuestion" 
+                x-show="currentIndex < totalQuestions - 1" 
+                class="px-6 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold text-xs shadow-md transition-colors"
+            >
+                Next Question &rarr;
+            </button>
+
+            <button 
+                @click="submitQuiz" 
+                x-show="currentIndex === totalQuestions - 1" 
+                :disabled="isSubmitting"
+                class="px-8 py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white font-bold text-xs shadow-lg shadow-emerald-500/20 transition-all"
+            >
+                <span x-show="!isSubmitting">Submit Quiz &rarr;</span>
+                <span x-show="isSubmitting" x-cloak>Evaluating Quiz...</span>
+            </button>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+function quizEngine(quizId, totalQuestions) {
+    return {
+        quizId: quizId,
+        totalQuestions: totalQuestions,
+        currentIndex: 0,
+        answers: {},
+        startTime: Date.now(),
+        secondsElapsed: 0,
+        timer: null,
+        isSubmitting: false,
+
+        get progressPercentage() {
+            return Math.round(((this.currentIndex + 1) / this.totalQuestions) * 100);
+        },
+
+        get formattedTime() {
+            const mins = Math.floor(this.secondsElapsed / 60);
+            const secs = this.secondsElapsed % 60;
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        },
+
+        init() {
+            this.timer = setInterval(() => {
+                this.secondsElapsed++;
+            }, 1000);
+        },
+
+        nextQuestion() {
+            if (this.currentIndex < this.totalQuestions - 1) {
+                this.currentIndex++;
+            }
+        },
+
+        prevQuestion() {
+            if (this.currentIndex > 0) {
+                this.currentIndex--;
+            }
+        },
+
+        async submitQuiz() {
+            this.isSubmitting = true;
+            clearInterval(this.timer);
+
+            try {
+                const response = await fetch(`/api/v1/quizzes/${this.quizId}/submit/`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'X-CSRFToken': '{{ csrf_token }}'
+                    },
+                    body: JSON.stringify({
+                        answers: this.answers,
+                        time_taken_seconds: this.secondsElapsed
+                    })
+                });
+
+                if (response.ok) {
+                    const data = await response.json();
+                    window.location.href = data.redirect_url;
+                } else {
+                    alert("Error submitting quiz. Please try again.");
+                    this.isSubmitting = false;
+                }
+            } catch (e) {
+                console.error("Quiz submission error:", e);
+                alert("Network error. Please try again.");
+                this.isSubmitting = false;
+            }
+        }
+    }
+}
+</script>
+{% endblock %}

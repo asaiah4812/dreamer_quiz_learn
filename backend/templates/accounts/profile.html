@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}Student Profile — LearnPulse AI{% endblock %}
+
+{% block content %}
+<section class="py-12">
+    <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="p-8 rounded-3xl bg-slate-900 border border-slate-800 shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
+            <div class="flex items-center space-x-4">
+                <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center text-white text-2xl font-bold uppercase shadow-lg shadow-sky-500/20">
+                    {{ user.username|slice:":1" }}
+                </div>
+                <div>
+                    <h1 class="text-2xl font-bold text-white">{{ user.username }}</h1>
+                    <p class="text-sm text-slate-400">{{ user.email }}</p>
+                    <span class="inline-block mt-2 px-3 py-1 rounded-full text-xs font-semibold bg-sky-500/10 text-sky-400 border border-sky-500/20">
+                        {{ user.get_role_display }}
+                    </span>
+                </div>
+            </div>
+            <a href="{% url 'accounts:profile_edit' %}" class="px-5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white text-sm font-medium border border-slate-700 transition-all">
+                Edit Profile
+            </a>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
+                <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wider">Institution &amp; Study</h3>
+                <p class="text-white text-base"><strong>Institution:</strong> {{ user.profile.institution|default:"Not specified" }}</p>
+                <p class="text-white text-base"><strong>Field of Study:</strong> {{ user.profile.field_of_study|default:"Not specified" }}</p>
+            </div>
+
+            <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 space-y-3">
+                <h3 class="text-sm font-semibold text-slate-400 uppercase tracking-wider">Account Information</h3>
+                <p class="text-white text-base"><strong>Joined:</strong> {{ user.created_at|date:"M d, Y" }}</p>
+                <p class="text-white text-base"><strong>Email Status:</strong> {% if user.is_email_verified %}<span class="text-emerald-400">&check; Verified</span>{% else %}<span class="text-amber-400">Unverified</span>{% endif %}</p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

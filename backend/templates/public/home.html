@@ -1,0 +1,142 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}LearnPulse AI — Supercharge Your Student Learning with AI{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="relative overflow-hidden pt-20 pb-28 md:pt-32 md:pb-40">
+    <!-- Glowing background Orbs -->
+    <div class="absolute top-1/4 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-sky-500/15 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute top-1/3 right-10 w-[400px] h-[400px] bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 text-center">
+        <!-- Pill Badge -->
+        <div class="inline-flex items-center space-x-2 px-3.5 py-1.5 rounded-full bg-slate-900/90 border border-slate-800 text-xs text-sky-400 font-medium mb-8 shadow-inner">
+            <span class="w-2 h-2 rounded-full bg-sky-400 animate-ping"></span>
+            <span>AI Powered PDF Learning SaaS V1</span>
+        </div>
+
+        <!-- Headline -->
+        <h1 class="text-4xl sm:text-6xl md:text-7xl font-extrabold tracking-tight text-white max-w-4xl mx-auto leading-[1.15]">
+            Upload Your Handouts. <br>
+            <span class="bg-clip-text text-transparent bg-gradient-to-r from-sky-400 via-indigo-300 to-indigo-500">
+                Understand Faster. Master Quizzes.
+            </span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="mt-6 text-lg sm:text-xl text-slate-400 max-w-2xl mx-auto font-normal leading-relaxed">
+            Extract key concepts, generate structured summaries (Short, Detailed, Exam Revision), and test your knowledge with AI-generated interactive quizzes in seconds.
+        </p>
+
+        <!-- CTA Buttons -->
+        <div class="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+            {% if user.is_authenticated %}
+                <a href="{% url 'learning:dashboard' %}" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold text-base shadow-xl shadow-sky-500/25 transition-all transform hover:-translate-y-0.5">
+                    Go to Your Dashboard &rarr;
+                </a>
+            {% else %}
+                <a href="{% url 'accounts:register' %}" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold text-base shadow-xl shadow-sky-500/25 transition-all transform hover:-translate-y-0.5">
+                    Upload Handout &amp; Get Started
+                </a>
+                <a href="{% url 'common:pricing' %}" class="w-full sm:w-auto px-8 py-4 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-slate-200 font-semibold text-base transition-all">
+                    View Pricing Plans
+                </a>
+            {% endif %}
+        </div>
+
+        <!-- Workflow Diagram Preview Card -->
+        <div class="mt-16 max-w-5xl mx-auto rounded-2xl p-1 bg-gradient-to-b from-slate-800 to-slate-950 shadow-2xl border border-slate-800/80">
+            <div class="bg-slate-950 rounded-xl p-6 sm:p-10 text-left">
+                <div class="flex items-center justify-between border-b border-slate-800/80 pb-4 mb-6">
+                    <div class="flex space-x-2">
+                        <div class="w-3 h-3 rounded-full bg-rose-500/80"></div>
+                        <div class="w-3 h-3 rounded-full bg-amber-500/80"></div>
+                        <div class="w-3 h-3 rounded-full bg-emerald-500/80"></div>
+                    </div>
+                    <span class="text-xs font-mono text-slate-500">Automated Learning Workflow</span>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800/80">
+                        <div class="w-8 h-8 rounded-lg bg-sky-500/10 text-sky-400 flex items-center justify-center font-bold mb-3">1</div>
+                        <h4 class="text-sm font-bold text-white mb-1">Upload PDF</h4>
+                        <p class="text-xs text-slate-400">Native PDF parsing or automatic Tesseract OCR for scanned handouts.</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800/80">
+                        <div class="w-8 h-8 rounded-lg bg-indigo-500/10 text-indigo-400 flex items-center justify-center font-bold mb-3">2</div>
+                        <h4 class="text-sm font-bold text-white mb-1">AI Processing</h4>
+                        <p class="text-xs text-slate-400">Smart map-reduce text chunking &amp; ground-truth grounded AI synthesis.</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800/80">
+                        <div class="w-8 h-8 rounded-lg bg-purple-500/10 text-purple-400 flex items-center justify-center font-bold mb-3">3</div>
+                        <h4 class="text-sm font-bold text-white mb-1">Generate Summaries</h4>
+                        <p class="text-xs text-slate-400">Short, Detailed, Key Points, Exam Revision &amp; Definitions sections.</p>
+                    </div>
+
+                    <div class="p-4 rounded-xl bg-slate-900/60 border border-slate-800/80">
+                        <div class="w-8 h-8 rounded-lg bg-emerald-500/10 text-emerald-400 flex items-center justify-center font-bold mb-3">4</div>
+                        <h4 class="text-sm font-bold text-white mb-1">Interactive Quiz</h4>
+                        <p class="text-xs text-slate-400">Multiple choice &amp; True/False with instant grading &amp; explanations.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- Features Grid Section -->
+<section class="py-20 bg-slate-900/50 border-t border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <h2 class="text-3xl font-bold text-white tracking-tight sm:text-4xl">
+                Built specifically for serious student productivity
+            </h2>
+            <p class="mt-4 text-slate-400 text-base">
+                Everything you need to turn dense lecture slides, textbooks, and handouts into actionable study materials.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+            <div class="p-8 rounded-2xl bg-slate-950 border border-slate-800/80 hover:border-sky-500/50 transition-all">
+                <div class="w-12 h-12 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center mb-6">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3">PyMuPDF &amp; OCR Engine</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Fast text extraction for clean PDFs with automatic Tesseract fallback for scanned documents and image handouts.
+                </p>
+            </div>
+
+            <div class="p-8 rounded-2xl bg-slate-950 border border-slate-800/80 hover:border-indigo-500/50 transition-all">
+                <div class="w-12 h-12 rounded-xl bg-indigo-500/10 text-indigo-400 flex items-center justify-center mb-6">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3">Structured Summaries</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Choose from Short, Detailed, Key Points, or Exam Revision summaries tailored to your upcoming exams.
+                </p>
+            </div>
+
+            <div class="p-8 rounded-2xl bg-slate-950 border border-slate-800/80 hover:border-emerald-500/50 transition-all">
+                <div class="w-12 h-12 rounded-xl bg-emerald-500/10 text-emerald-400 flex items-center justify-center mb-6">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4"></path>
+                    </svg>
+                </div>
+                <h3 class="text-xl font-bold text-white mb-3">Auto Quiz Engine</h3>
+                <p class="text-slate-400 text-sm leading-relaxed">
+                    Generates multiple-choice &amp; true/false questions with thorough answer explanations directly grounded in your PDF.
+                </p>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

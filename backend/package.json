@@ -1,0 +1,15 @@
+{
+  "name": "student-learning-saas",
+  "version": "1.0.0",
+  "description": "Student Learning SaaS Frontend Build Tools",
+  "scripts": {
+    "build:css": "tailwindcss -i ./static/src/input.css -o ./static/css/styles.css --minify",
+    "watch:css": "tailwindcss -i ./static/src/input.css -o ./static/css/styles.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.1"
+  },
+  "dependencies": {
+    "alpinejs": "^3.13.5"
+  }
+}

@@ -1,0 +1,73 @@
+<header class="sticky top-0 z-50 bg-slate-950/80 backdrop-blur-md border-b border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex items-center justify-between h-16">
+            <!-- Brand Logo -->
+            <div class="flex items-center space-x-3">
+                <a href="{% url 'common:home' %}" class="flex items-center space-x-2">
+                    <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-sky-400 to-indigo-600 flex items-center justify-center shadow-lg shadow-sky-500/20">
+                        <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path>
+                        </svg>
+                    </div>
+                    <span class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-white via-slate-200 to-slate-400">
+                        LearnPulse<span class="text-sky-400">.AI</span>
+                    </span>
+                </a>
+            </div>
+
+            <!-- Nav Links (Desktop) -->
+            <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-300">
+                <a href="{% url 'common:features' %}" class="hover:text-white transition-colors">Features</a>
+                <a href="{% url 'common:pricing' %}" class="hover:text-white transition-colors">Pricing</a>
+                <a href="{% url 'common:about' %}" class="hover:text-white transition-colors">About</a>
+                <a href="{% url 'common:faq' %}" class="hover:text-white transition-colors">FAQ</a>
+            </nav>
+
+            <!-- Auth Buttons -->
+            <div class="hidden md:flex items-center space-x-4">
+                {% if user.is_authenticated %}
+                    <a href="{% url 'learning:dashboard' %}" class="px-4 py-2 text-sm font-semibold text-slate-900 bg-sky-400 hover:bg-sky-300 rounded-lg shadow-md transition-all">
+                        Dashboard
+                    </a>
+                    <a href="{% url 'accounts:logout' %}" class="px-4 py-2 text-sm font-medium text-slate-300 hover:text-white transition-colors">
+                        Logout
+                    </a>
+                {% else %}
+                    <a href="{% url 'accounts:login' %}" class="px-4 py-2 text-sm font-medium text-slate-300 hover:text-white transition-colors">
+                        Log In
+                    </a>
+                    <a href="{% url 'accounts:register' %}" class="px-4 py-2 text-sm font-semibold text-white bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 rounded-lg shadow-lg shadow-sky-500/25 transition-all transform hover:-translate-y-0.5">
+                        Get Started Free
+                    </a>
+                {% endif %}
+            </div>
+
+            <!-- Mobile Menu Toggle -->
+            <div class="flex md:hidden">
+                <button @click="mobileMenuOpen = !mobileMenuOpen" class="text-slate-400 hover:text-white p-2">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path x-show="!mobileMenuOpen" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                        <path x-show="mobileMenuOpen" x-cloak stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <div x-show="mobileMenuOpen" x-cloak class="md:hidden border-b border-slate-800 bg-slate-900 px-4 pt-2 pb-4 space-y-3">
+        <a href="{% url 'common:features' %}" class="block text-slate-300 hover:text-white py-2 text-base font-medium">Features</a>
+        <a href="{% url 'common:pricing' %}" class="block text-slate-300 hover:text-white py-2 text-base font-medium">Pricing</a>
+        <a href="{% url 'common:about' %}" class="block text-slate-300 hover:text-white py-2 text-base font-medium">About</a>
+        <a href="{% url 'common:faq' %}" class="block text-slate-300 hover:text-white py-2 text-base font-medium">FAQ</a>
+        <div class="pt-4 border-t border-slate-800 flex flex-col space-y-2">
+            {% if user.is_authenticated %}
+                <a href="{% url 'learning:dashboard' %}" class="w-full text-center px-4 py-2 text-sm font-semibold text-slate-900 bg-sky-400 rounded-lg">Dashboard</a>
+                <a href="{% url 'accounts:logout' %}" class="w-full text-center px-4 py-2 text-sm font-medium text-slate-300 hover:text-white">Logout</a>
+            {% else %}
+                <a href="{% url 'accounts:login' %}" class="w-full text-center px-4 py-2 text-sm font-medium text-slate-300">Log In</a>
+                <a href="{% url 'accounts:register' %}" class="w-full text-center px-4 py-2 text-sm font-semibold text-white bg-sky-600 rounded-lg">Get Started Free</a>
+            {% endif %}
+        </div>
+    </div>
+</header>

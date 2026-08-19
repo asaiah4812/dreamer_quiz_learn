@@ -1,0 +1,49 @@
+{% extends 'base.html' %}
+
+{% block title %}Payment History — LearnPulse AI{% endblock %}
+
+{% block content %}
+<section class="py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div>
+            <h1 class="text-3xl font-extrabold text-white">Payment Transactions</h1>
+            <p class="text-xs text-slate-400">All Paystack transaction receipts and billing records</p>
+        </div>
+
+        <div class="p-6 rounded-3xl bg-slate-900 border border-slate-800">
+            {% if payments %}
+            <div class="overflow-x-auto">
+                <table class="w-full text-left text-sm text-slate-300">
+                    <thead class="bg-slate-950 text-slate-400 text-xs uppercase">
+                        <tr>
+                            <th class="p-3">Reference</th>
+                            <th class="p-3">Amount</th>
+                            <th class="p-3">Provider</th>
+                            <th class="p-3">Status</th>
+                            <th class="p-3">Date</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-slate-800">
+                        {% for payment in payments %}
+                        <tr>
+                            <td class="p-3 font-mono text-xs text-white">{{ payment.reference }}</td>
+                            <td class="p-3 font-bold text-white">₦{{ payment.amount|floatformat:0 }} {{ payment.currency }}</td>
+                            <td class="p-3 text-xs uppercase">{{ payment.provider }}</td>
+                            <td class="p-3">
+                                <span class="px-2.5 py-0.5 rounded-full text-xs font-bold {% if payment.status == 'SUCCESS' %}bg-emerald-950 text-emerald-400 border border-emerald-800{% else %}bg-amber-950 text-amber-400 border border-amber-800{% endif %}">
+                                    {{ payment.get_status_display }}
+                                </span>
+                            </td>
+                            <td class="p-3 text-xs text-slate-400">{{ payment.created_at|date:"M d, Y H:i" }}</td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+            </div>
+            {% else %}
+            <p class="text-xs text-slate-400 text-center py-6">No payment records found.</p>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

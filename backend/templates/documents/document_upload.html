@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+
+{% block title %}Upload Study Material — LearnPulse AI{% endblock %}
+
+{% block content %}
+<section class="py-12">
+    <div class="max-w-2xl mx-auto px-4 sm:px-6">
+        <div class="p-8 rounded-3xl bg-slate-900 border border-slate-800 shadow-2xl space-y-6" x-data="{ dragging: false, fileName: '' }">
+            <div class="flex items-center space-x-3">
+                <div class="w-10 h-10 rounded-xl bg-sky-500/10 text-sky-400 flex items-center justify-center font-bold">
+                    &uarr;
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold text-white">Upload Study Material</h1>
+                    <p class="text-xs text-slate-400">Upload PDF or Word documents for instant AI extraction, summarization, and quiz generation</p>
+                </div>
+            </div>
+
+            <form method="post" enctype="multipart/form-data" class="space-y-6">
+                {% csrf_token %}
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Document Title</label>
+                    <input type="text" name="title" required class="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-white text-sm focus:outline-none focus:border-sky-500 placeholder-slate-600" placeholder="e.g. ECON101 Lecture 4 Handout">
+                </div>
+
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Description (Optional)</label>
+                    <textarea name="description" rows="3" class="w-full px-4 py-3 bg-slate-950 border border-slate-800 rounded-xl text-white text-sm focus:outline-none focus:border-sky-500 placeholder-slate-600" placeholder="Brief notes about this document..."></textarea>
+                </div>
+
+                <!-- Drag & Drop PDF / Word Dropzone Label -->
+                <div>
+                    <label class="block text-xs font-semibold text-slate-300 mb-1">Study Document (.pdf, .docx, .doc)</label>
+                    <label 
+                        for="pdf_file_input"
+                        class="block border-2 border-dashed rounded-2xl p-8 text-center transition-all cursor-pointer relative"
+                        :class="dragging ? 'border-sky-500 bg-sky-500/10' : 'border-slate-800 bg-slate-950 hover:border-slate-700'"
+                        @dragover.prevent="dragging = true"
+                        @dragleave.prevent="dragging = false"
+                        @drop.prevent="dragging = false; $refs.fileInput.files = $event.dataTransfer.files; fileName = $event.dataTransfer.files[0]?.name"
+                    >
+                        <input 
+                            type="file" 
+                            id="pdf_file_input"
+                            name="file" 
+                            accept=".pdf,.docx,.doc" 
+                            required 
+                            x-ref="fileInput" 
+                            class="sr-only" 
+                            @change="fileName = $refs.fileInput.files[0]?.name"
+                        >
+                        <div class="space-y-2 pointer-events-none">
+                            <svg class="w-10 h-10 text-slate-500 mx-auto" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"></path>
+                            </svg>
+                            <p class="text-sm font-semibold text-slate-200" x-text="fileName ? fileName : 'Click or drag & drop PDF or Word (.docx) document here'"></p>
+                            <p class="text-xs text-slate-500">Supports .pdf and Word (.docx) files up to your subscription plan page &amp; size limits.</p>
+                        </div>
+                    </label>
+                </div>
+
+                <div class="flex items-center justify-between pt-4 border-t border-slate-800">
+                    <a href="{% url 'learning:dashboard' %}" class="text-xs font-medium text-slate-400 hover:text-white">Cancel</a>
+                    <button type="submit" class="px-6 py-3 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold text-xs shadow-lg shadow-sky-500/20">
+                        Upload &amp; Process Material &rarr;
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+</section>
+{% endblock %}

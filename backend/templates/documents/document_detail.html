@@ -1,0 +1,202 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ document.title }} — LearnPulse AI{% endblock %}
+
+{% block content %}
+<section class="py-10" x-data="documentStatusPoller('{{ document.id }}', '{{ document.processing_status }}')">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <!-- Header -->
+        <div class="p-8 rounded-3xl bg-slate-900 border border-slate-800 shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
+            <div class="space-y-2">
+                <div class="flex items-center space-x-3">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider border"
+                        :class="{
+                            'bg-emerald-950 text-emerald-400 border-emerald-800': status === 'COMPLETED',
+                            'bg-rose-950 text-rose-400 border-rose-800': status === 'FAILED',
+                            'bg-sky-950 text-sky-400 border-sky-800 animate-pulse': status !== 'COMPLETED' && status !== 'FAILED'
+                        }"
+                        x-text="statusDisplay">
+                        {{ document.get_processing_status_display }}
+                    </span>
+                    <span class="text-xs text-slate-500">{{ document.created_at|date:"M d, Y" }}</span>
+                </div>
+                <h1 class="text-3xl font-extrabold text-white">{{ document.title }}</h1>
+                <p class="text-xs text-slate-400">{{ document.original_filename }} &bull; {{ document.page_count }} Pages &bull; {% if document.is_ocr_applied %}<span class="text-sky-400 font-semibold">Tesseract OCR Applied</span>{% else %}Native PDF Text{% endif %}</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3">
+                <a href="{% url 'documents:delete' document.pk %}" class="px-4 py-2.5 rounded-xl bg-rose-950/60 hover:bg-rose-900/80 border border-rose-800 text-rose-300 font-semibold text-xs transition-all">
+                    Delete Material
+                </a>
+            </div>
+        </div>
+
+        {% if document.processing_status != 'COMPLETED' %}
+        <!-- Processing Status Card (Shows if not COMPLETED) -->
+        <div x-show="status !== 'COMPLETED'" class="p-8 rounded-3xl bg-slate-900 border border-slate-800 space-y-6" x-cloak>
+            <div class="flex items-center justify-between">
+                <h3 class="text-base font-bold text-white">Document Processing Status</h3>
+                <span class="text-xs font-mono text-slate-400" x-text="polling ? 'Live Polling (3s)...' : ''"></span>
+            </div>
+
+            <!-- Visual Stepper -->
+            <div class="grid grid-cols-1 sm:grid-cols-5 gap-4 text-xs font-semibold">
+                <div class="p-3 rounded-xl border flex items-center space-x-2" :class="statusIndex >= 1 ? 'bg-emerald-950/50 border-emerald-800 text-emerald-300' : 'bg-slate-950 border-slate-800 text-slate-500'">
+                    <span x-text="statusIndex >= 1 ? '✓' : '1'"></span> <span>PDF Uploaded</span>
+                </div>
+                <div class="p-3 rounded-xl border flex items-center space-x-2" :class="statusIndex >= 2 ? 'bg-emerald-950/50 border-emerald-800 text-emerald-300' : 'bg-slate-950 border-slate-800 text-slate-500'">
+                    <span x-text="statusIndex >= 2 ? '✓' : '2'"></span> <span>Text Extracted</span>
+                </div>
+                <div class="p-3 rounded-xl border flex items-center space-x-2" :class="statusIndex >= 3 ? 'bg-emerald-950/50 border-emerald-800 text-emerald-300' : 'bg-slate-950 border-slate-800 text-slate-500'">
+                    <span x-text="statusIndex >= 3 ? '✓' : '3'"></span> <span>Content Chunked</span>
+                </div>
+                <div class="p-3 rounded-xl border flex items-center space-x-2" :class="statusIndex >= 4 ? 'bg-emerald-950/50 border-emerald-800 text-emerald-300' : 'bg-slate-950 border-slate-800 text-slate-500'">
+                    <span x-text="statusIndex >= 4 ? '✓' : '4'"></span> <span>Summary Ready</span>
+                </div>
+                <div class="p-3 rounded-xl border flex items-center space-x-2" :class="statusIndex >= 5 ? 'bg-emerald-950/50 border-emerald-800 text-emerald-300' : 'bg-slate-950 border-slate-800 text-slate-500'">
+                    <span x-text="statusIndex >= 5 ? '✓' : '5'"></span> <span>Quiz Ready</span>
+                </div>
+            </div>
+
+            <div x-show="status === 'FAILED'" class="p-4 rounded-xl bg-rose-950/80 border border-rose-800 text-rose-200 text-xs">
+                <strong>Processing Failure:</strong> <span x-text="error || 'We could not process this PDF document. Our system will retry.'"></span>
+            </div>
+        </div>
+        {% endif %}
+
+        <!-- Generated Summaries & Quizzes Tabs (Shown when COMPLETED) -->
+        <div x-show="status === 'COMPLETED'" class="space-y-6" x-data="{ activeTab: 'summary' }">
+            <div class="flex border-b border-slate-800 space-x-8 text-sm font-bold">
+                <button @click="activeTab = 'summary'" :class="activeTab === 'summary' ? 'text-sky-400 border-b-2 border-sky-400 pb-3' : 'text-slate-400 pb-3 hover:text-slate-200'">
+                    AI Structured Summary
+                </button>
+                <button @click="activeTab = 'quiz'" :class="activeTab === 'quiz' ? 'text-sky-400 border-b-2 border-sky-400 pb-3' : 'text-slate-400 pb-3 hover:text-slate-200'">
+                    Generated Quizzes ({{ document.quizzes.count }})
+                </button>
+                <button @click="activeTab = 'text'" :class="activeTab === 'text' ? 'text-sky-400 border-b-2 border-sky-400 pb-3' : 'text-slate-400 pb-3 hover:text-slate-200'">
+                    Raw Extracted Text
+                </button>
+            </div>
+
+            <!-- Summary Tab -->
+            <div x-show="activeTab === 'summary'" class="space-y-6">
+                {% if document.summaries.first %}
+                    {% with summary=document.summaries.first %}
+                    <div class="p-8 rounded-3xl bg-slate-900 border border-slate-800 space-y-6">
+                        <div class="flex items-center justify-between border-b border-slate-800 pb-4">
+                            <h3 class="text-xl font-bold text-white">{{ summary.title }}</h3>
+                            <span class="text-xs px-3 py-1 rounded-full bg-sky-500/10 text-sky-400 border border-sky-500/20 font-semibold">
+                                {{ summary.get_summary_type_display }}
+                            </span>
+                        </div>
+                        <div class="prose prose-invert max-w-none text-slate-300 text-sm leading-relaxed whitespace-pre-line">
+                            {{ summary.overall_text }}
+                        </div>
+
+                        <!-- Structured Sections -->
+                        {% if summary.sections.all %}
+                        <div class="mt-8 space-y-6 pt-6 border-t border-slate-800">
+                            {% for section in summary.sections.all %}
+                            <div class="p-6 rounded-2xl bg-slate-950 border border-slate-800/80 space-y-2">
+                                <h4 class="text-base font-bold text-sky-300">{{ section.section_title }}</h4>
+                                <p class="text-xs text-slate-300 leading-relaxed whitespace-pre-line">{{ section.content }}</p>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                    {% endwith %}
+                {% else %}
+                    <div class="p-8 rounded-2xl bg-slate-900 border border-slate-800 text-center text-slate-400 text-sm">
+                        Summary generation complete. Refreshing summary data...
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Quiz Tab -->
+            <div x-show="activeTab === 'quiz'" class="space-y-6">
+                {% if document.quizzes.all %}
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    {% for quiz in document.quizzes.all %}
+                    <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col justify-between space-y-4">
+                        <div class="space-y-2">
+                            <div class="flex items-center justify-between">
+                                <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-purple-950 text-purple-300 border border-purple-800">
+                                    {{ quiz.get_difficulty_display }}
+                                </span>
+                                <span class="text-xs text-slate-500">{{ quiz.questions.count }} Questions</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-white">{{ quiz.title }}</h4>
+                        </div>
+                        <a href="{% url 'quizzes:take' quiz.pk %}" class="w-full text-center py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md">
+                            Take Interactive Quiz &rarr;
+                        </a>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                    <div class="p-8 rounded-2xl bg-slate-900 border border-slate-800 text-center text-slate-400 text-sm">
+                        No quizzes generated yet for this material.
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Text Tab -->
+            <div x-show="activeTab === 'text'" class="p-6 rounded-2xl bg-slate-950 border border-slate-800 max-h-96 overflow-y-auto font-mono text-xs text-slate-400 whitespace-pre-wrap">
+                {{ document.extracted_text|default:"No extracted text recorded." }}
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+function documentStatusPoller(docId, initialStatus) {
+    return {
+        status: initialStatus,
+        statusDisplay: initialStatus,
+        error: '',
+        polling: true,
+        timer: null,
+        get statusIndex() {
+            const map = {
+                'UPLOADED': 1, 'VALIDATING': 1, 'EXTRACTING_TEXT': 2,
+                'OCR_PROCESSING': 2, 'CHUNKING': 3, 'GENERATING_SUMMARY': 4,
+                'GENERATING_QUIZ': 4, 'COMPLETED': 5, 'FAILED': 0
+            };
+            return map[this.status] || 1;
+        },
+        init() {
+            if (this.status !== 'COMPLETED' && this.status !== 'FAILED') {
+                this.poll();
+            } else {
+                this.polling = false;
+            }
+        },
+        poll() {
+            this.timer = setInterval(async () => {
+                try {
+                    const res = await fetch(`/api/v1/documents/${docId}/status/`);
+                    if (res.ok) {
+                        const data = await res.json();
+                        this.status = data.status;
+                        this.statusDisplay = data.status_display;
+                        this.error = data.error;
+                        if (this.status === 'COMPLETED' || this.status === 'FAILED') {
+                            clearInterval(this.timer);
+                            this.polling = false;
+                            if (this.status === 'COMPLETED') {
+                                window.location.reload();
+                            }
+                        }
+                    }
+                } catch (e) {
+                    console.error("Status poll error:", e);
+                }
+            }, 3000);
+        }
+    }
+}
+</script>
+{% endblock %}

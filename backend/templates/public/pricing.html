@@ -1,0 +1,128 @@
+{% extends 'base.html' %}
+
+{% block title %}Pricing Plans — LearnPulse AI{% endblock %}
+
+{% block content %}
+<section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <h1 class="text-4xl font-extrabold text-white tracking-tight sm:text-5xl">
+                Simple, Transparent Pricing for Nigerian Students
+            </h1>
+            <p class="mt-4 text-slate-400 text-lg">
+                Affordable monthly plans designed for university and college study workloads. Pay easily via Paystack.
+            </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-8 items-stretch">
+            <!-- Free Plan -->
+            <div class="p-8 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold text-white">Free Plan</h3>
+                        <span class="text-xs px-2.5 py-1 rounded-full bg-slate-800 text-slate-400 font-semibold">Starter</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-6">Perfect for trying out LearnPulse AI with light study materials.</p>
+                    <div class="text-4xl font-extrabold text-white mb-6">₦0 <span class="text-base font-normal text-slate-400">/ month</span></div>
+
+                    <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                        <li class="flex items-center space-x-2">
+                            <span class="text-sky-400">&check;</span> <span><strong>5</strong> Documents / month</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="text-sky-400">&check;</span> <span><strong>10</strong> AI Summaries / month</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="text-sky-400">&check;</span> <span><strong>5</strong> AI Quizzes / month</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="text-sky-400">&check;</span> <span>Max PDF: <strong>20 pages</strong></span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="text-sky-400">&check;</span> <span>50 MB Storage</span>
+                        </li>
+                    </ul>
+                </div>
+                <a href="{% url 'accounts:register' %}" class="w-full text-center py-3 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold transition-colors">
+                    Start Free Tier
+                </a>
+            </div>
+
+            <!-- Basic Plan -->
+            <div class="p-8 rounded-2xl bg-gradient-to-b from-sky-950/80 to-slate-900 border-2 border-sky-500/80 shadow-xl shadow-sky-500/10 flex flex-col justify-between relative">
+                <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-sky-500 text-slate-950 font-extrabold text-xs tracking-wide uppercase">
+                    Most Popular
+                </div>
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold text-white">Basic Scholar</h3>
+                        <span class="text-xs px-2.5 py-1 rounded-full bg-sky-500/20 text-sky-300 font-semibold">Pro Student</span>
+                    </div>
+                    <p class="text-slate-300 text-sm mb-6">Designed for active students with regular assignments and handouts.</p>
+                    <div class="text-4xl font-extrabold text-white mb-6">₦2,500 <span class="text-base font-normal text-slate-400">/ month</span></div>
+
+                    <ul class="space-y-3 text-sm text-slate-200 mb-8">
+                        <li class="flex items-center space-x-2">
+                            <span class="text-sky-400">&check;</span> <span><strong>30</strong> Documents / month</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="text-sky-400">&check;</span> <span><strong>100</strong> AI Summaries / month</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="text-sky-400">&check;</span> <span><strong>50</strong> AI Quizzes / month</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="text-sky-400">&check;</span> <span>Max PDF: <strong>100 pages</strong></span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="text-sky-400">&check;</span> <span>500 MB Storage</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="text-sky-400">&check;</span> <span>OCR Scanned Document Parsing</span>
+                        </li>
+                    </ul>
+                </div>
+                <a href="{% url 'accounts:register' %}" class="w-full text-center py-3 rounded-xl bg-sky-500 hover:bg-sky-400 text-slate-950 font-bold shadow-lg shadow-sky-500/25 transition-all">
+                    Subscribe Basic (₦2,500)
+                </a>
+            </div>
+
+            <!-- Premium Plan -->
+            <div class="p-8 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col justify-between">
+                <div>
+                    <div class="flex justify-between items-center mb-4">
+                        <h3 class="text-xl font-bold text-white">Premium Scholar</h3>
+                        <span class="text-xs px-2.5 py-1 rounded-full bg-purple-500/20 text-purple-300 font-semibold">Unlimited Power</span>
+                    </div>
+                    <p class="text-slate-400 text-sm mb-6">For heavy research, multi-subject revision, and complete mastery.</p>
+                    <div class="text-4xl font-extrabold text-white mb-6">₦5,000 <span class="text-base font-normal text-slate-400">/ month</span></div>
+
+                    <ul class="space-y-3 text-sm text-slate-300 mb-8">
+                        <li class="flex items-center space-x-2">
+                            <span class="text-purple-400">&check;</span> <span><strong>Unlimited</strong> Documents</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="text-purple-400">&check;</span> <span><strong>Unlimited</strong> AI Summaries</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="text-purple-400">&check;</span> <span><strong>Unlimited</strong> AI Quizzes</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="text-purple-400">&check;</span> <span>Max PDF: <strong>300 pages</strong></span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="text-purple-400">&check;</span> <span>5 GB Storage</span>
+                        </li>
+                        <li class="flex items-center space-x-2">
+                            <span class="text-purple-400">&check;</span> <span>Priority AI Queue</span>
+                        </li>
+                    </ul>
+                </div>
+                <a href="{% url 'accounts:register' %}" class="w-full text-center py-3 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white font-bold transition-all">
+                    Subscribe Premium (₦5,000)
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

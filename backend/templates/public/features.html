@@ -1,0 +1,77 @@
+{% extends 'base.html' %}
+
+{% block title %}Features — LearnPulse AI{% endblock %}
+
+{% block content %}
+<section class="py-20">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-16">
+            <h1 class="text-4xl font-extrabold text-white tracking-tight sm:text-5xl">
+                Engineered for High-Performance Learning
+            </h1>
+            <p class="mt-4 text-slate-400 text-lg">
+                Discover how our AI pipeline turns raw PDF documents into tailored study materials.
+            </p>
+        </div>
+
+        <div class="space-y-16">
+            <!-- Feature 1 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-slate-900/60 p-8 rounded-3xl border border-slate-800">
+                <div class="space-y-4">
+                    <span class="text-sky-400 font-semibold text-sm uppercase tracking-wider">01. PDF &amp; OCR Ingestion</span>
+                    <h2 class="text-2xl font-bold text-white">PyMuPDF High Speed Text Extraction</h2>
+                    <p class="text-slate-400 leading-relaxed text-sm">
+                        Instantly extracts text from clean digital lecture handouts using PyMuPDF. If your PDF consists of scanned pages or image photos, our built-in Tesseract OCR engine automatically converts image pages to machine-readable text.
+                    </p>
+                </div>
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 font-mono text-xs text-sky-300">
+                    <p class="text-slate-500">// Processing pipeline status</p>
+                    <p class="text-emerald-400">&check; PDF File Validated (MIME &amp; Integrity)</p>
+                    <p class="text-emerald-400">&check; PyMuPDF Extracting Text Pages 1-45</p>
+                    <p class="text-sky-400">&bull; Scanned Page Detected &rarr; OCR Engine Triggered</p>
+                    <p class="text-slate-400">&bull; Extracted 14,250 words into logical chunks</p>
+                </div>
+            </div>
+
+            <!-- Feature 2 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-slate-900/60 p-8 rounded-3xl border border-slate-800">
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 font-mono text-xs text-indigo-300 md:order-1">
+                    <p class="text-slate-500">// AI Grounded Synthesis</p>
+                    <p class="text-white font-bold mb-2">Short Summary:</p>
+                    <p class="text-slate-300 mb-4">"This unit covers basic microeconomics principles, supply-demand equilibrium, and elasticity measures..."</p>
+                    <p class="text-white font-bold mb-2">Exam Revision Points:</p>
+                    <p class="text-slate-300">&bull; Price Elasticity Formula: % Change in Q / % Change in P</p>
+                </div>
+                <div class="space-y-4 md:order-2">
+                    <span class="text-indigo-400 font-semibold text-sm uppercase tracking-wider">02. Tailored Summaries</span>
+                    <h2 class="text-2xl font-bold text-white">5 Specialized Summary Formats</h2>
+                    <p class="text-slate-400 leading-relaxed text-sm">
+                        Don't waste hours reading generic summaries. LearnPulse AI generates Short Summaries, Detailed Summaries, Bulleted Key Points, Exam Revision Notes, and Glossary Definitions.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Feature 3 -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center bg-slate-900/60 p-8 rounded-3xl border border-slate-800">
+                <div class="space-y-4">
+                    <span class="text-emerald-400 font-semibold text-sm uppercase tracking-wider">03. Automated Quizzes</span>
+                    <h2 class="text-2xl font-bold text-white">Interactive Self-Testing &amp; Explanations</h2>
+                    <p class="text-slate-400 leading-relaxed text-sm">
+                        Test your memory instantly. LearnPulse generates Multiple-Choice and True/False questions with strict ground-truth verification and immediate feedback.
+                    </p>
+                </div>
+                <div class="bg-slate-950 p-6 rounded-2xl border border-slate-800 text-xs text-slate-300">
+                    <div class="p-3 bg-slate-900 rounded-lg border border-slate-800 mb-3">
+                        <p class="font-bold text-white mb-2">Question 1 of 10</p>
+                        <p class="text-slate-300 mb-3">What happens to demand when price increases for a normal good?</p>
+                        <div class="space-y-1.5">
+                            <div class="p-2 rounded bg-emerald-950/60 border border-emerald-800 text-emerald-300 font-medium">A) Quantity demanded decreases (Correct)</div>
+                            <div class="p-2 rounded bg-slate-950 border border-slate-800 text-slate-400">B) Quantity demanded increases</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+{% endblock %}

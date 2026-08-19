@@ -1,0 +1,45 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en" class="h-full dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}LearnPulse AI - AI Student Learning SaaS{% endblock %}</title>
+    <meta name="description" content="AI-powered student learning platform. Upload PDF handouts, generate structured summaries, and auto-create interactive quizzes.">
+    
+    <!-- Local CSS (No CDN Dependencies) -->
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+    
+    <!-- Local Alpine.js (No CDN Dependencies) -->
+    <script defer src="{% static 'js/vendor/alpine.min.js' %}"></script>
+    
+    {% block extra_head %}{% endblock %}
+</head>
+<body class="h-full bg-slate-950 text-slate-100 font-sans antialiased flex flex-col selection:bg-sky-500 selection:text-white" x-data="{ mobileMenuOpen: false }">
+    
+    <!-- Navigation Header -->
+    {% include 'components/navbar.html' %}
+
+    <!-- Flash Messages -->
+    {% if messages %}
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-4 w-full">
+        {% for message in messages %}
+        <div class="p-4 rounded-xl text-sm font-medium flex items-center justify-between shadow-lg border {% if message.tags == 'error' %}bg-rose-950/80 border-rose-800 text-rose-200{% elif message.tags == 'success' %}bg-emerald-950/80 border-emerald-800 text-emerald-200{% else %}bg-sky-950/80 border-sky-800 text-sky-200{% endif %}" x-data="{ show: true }" x-show="show">
+            <span>{{ message }}</span>
+            <button @click="show = false" class="ml-4 text-slate-400 hover:text-white">&times;</button>
+        </div>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Main Body Content -->
+    <main class="flex-grow">
+        {% block content %}{% endblock %}
+    </main>
+
+    <!-- Footer -->
+    {% include 'components/footer.html' %}
+
+    {% block extra_scripts %}{% endblock %}
+</body>
+</html>

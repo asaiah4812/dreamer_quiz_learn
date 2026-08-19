@@ -1,0 +1,40 @@
+{% extends 'base.html' %}
+
+{% block title %}My Quizzes — LearnPulse AI{% endblock %}
+
+{% block content %}
+<section class="py-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div>
+            <h1 class="text-3xl font-extrabold text-white">Generated Quizzes</h1>
+            <p class="text-xs text-slate-400">Interactive self-testing generated directly from your uploaded materials</p>
+        </div>
+
+        {% if quizzes %}
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            {% for quiz in quizzes %}
+            <div class="p-6 rounded-2xl bg-slate-900 border border-slate-800 flex flex-col justify-between space-y-4">
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-xs font-semibold px-2.5 py-0.5 rounded-full bg-purple-950 text-purple-300 border border-purple-800">
+                            {{ quiz.get_difficulty_display }}
+                        </span>
+                        <span class="text-xs text-slate-500">{{ quiz.questions.count }} Questions</span>
+                    </div>
+                    <h3 class="text-lg font-bold text-white line-clamp-1">{{ quiz.title }}</h3>
+                    <p class="text-xs text-slate-400">Source: {{ quiz.document.title }}</p>
+                </div>
+                <a href="{% url 'quizzes:take' quiz.pk %}" class="w-full text-center py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold text-xs shadow-md">
+                    Take Quiz &rarr;
+                </a>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <div class="p-12 rounded-3xl bg-slate-900/60 border border-dashed border-slate-800 text-center space-y-4">
+            <p class="text-sm text-slate-400">No quizzes available yet. Upload a PDF handout to auto-generate quizzes!</p>
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}
